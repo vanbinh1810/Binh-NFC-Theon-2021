@@ -16,13 +16,13 @@ jobs:
       - name: Setup Arduino CLI
         uses: arduino/setup-arduino-cli@v2
 
-      - name: Install ESP32 core & PN532 library
+      - name: Install ESP32 core & libraries
         run: |
           arduino-cli config init
           arduino-cli config set board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
           arduino-cli core update-index
           arduino-cli core install esp32:esp32
-          arduino-cli lib install "Adafruit PN532"
+          arduino-cli lib install "Adafruit PN532" "GFX Library for Arduino"
 
       - name: Compile sketch to .bin
         run: |
